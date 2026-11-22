@@ -69,7 +69,7 @@ Et klikk nær den reelle aksen legger til én reell rot. Et klikk lenger unna le
 
 ### Lagre figurer
 
-Hvert plott har en **Lagre**-knapp. Velg først under **Lagre figurer** i venstre kolonne:
+Hvert plott har en **Lagre**-knapp, og knappen viser hvilket format som lagres (for eksempel **Lagre PNG**). Velg først under **Lagre figurer** i venstre kolonne:
 
 - **Filformat:** PDF (passer godt i LaTeX), PNG (passer godt i Word og PowerPoint) eller JPEG.
 - **Bredde:** 8.5 cm (én spalte), 12 cm eller 17 cm (hel sidebredde).
@@ -200,7 +200,7 @@ A click close to the real axis adds a single real root. A click further away add
 
 ### Saving figures
 
-Each plot has a **Save** button. First choose under **Save figures** in the left-hand column:
+Each plot has a **Save** button, which shows the format it will save (for example **Save PNG**). First choose under **Save figures** in the left-hand column:
 
 - **File format:** PDF (good for LaTeX), PNG (good for Word and PowerPoint) or JPEG.
 - **Width:** 8.5 cm (single column), 12 cm or 17 cm (full page width).
