@@ -67,6 +67,17 @@ Et klikk nær den reelle aksen legger til én reell rot. Et klikk lenger unna le
 - **Lås aksene i sprangresponsplottet** holder skalaene faste, slik at endringer i hastighet og oversving blir lettere å se.
 - **Sprangrespons for K·G(s) i åpen sløyfe** viser responsen uten tilbakekobling til sammenligning.
 
+### Lagre figurer
+
+Hvert plott har en **Lagre**-knapp. Velg først under **Lagre figurer** i venstre kolonne:
+
+- **Filformat:** PDF (passer godt i LaTeX), PNG (passer godt i Word og PowerPoint) eller JPEG.
+- **Bredde:** 8.5 cm (én spalte), 12 cm eller 17 cm (hel sidebredde).
+- **Oppløsning:** 500, 600 eller 1000 dpi. Den høyeste oppløsningen går bare for de smalere breddene, fordi bildet ellers blir for stort for enkelte nettlesere.
+- **Ta med tittel og overføringsfunksjon:** slå av hvis du heller vil skrive figurteksten selv.
+
+Figuren lagres slik den ser ut på skjermen, med samme utsnitt, men alltid med hvit bakgrunn og med tegnforklaringen tegnet inn i bildet. Filen får riktig fysisk størrelse og oppløsning, slik at den får rett størrelse når du setter den inn i et dokument. Filen lages i nettleseren din og sendes ikke noe sted.
+
 ### Bodediagram
 
 - I modusen åpen sløyfe velger du om du vil se **sløyfen K·G(jω)** eller **den lukkede sløyfen T(jω)**.
@@ -186,6 +197,17 @@ A click close to the real axis adds a single real root. A click further away add
 - **Lock DC gain while editing** adjusts the gain so the steady-state value does not change while poles and zeros are moved. Only the shape of the response changes.
 - **Lock step-plot axes** fixes the step-plot scales, which makes changes in speed and overshoot easier to see.
 - **Open-loop step of K·G(s)** (open-loop mode) adds the response without feedback for comparison.
+
+### Saving figures
+
+Each plot has a **Save** button. First choose under **Save figures** in the left-hand column:
+
+- **File format:** PDF (good for LaTeX), PNG (good for Word and PowerPoint) or JPEG.
+- **Width:** 8.5 cm (single column), 12 cm or 17 cm (full page width).
+- **Resolution:** 500, 600 or 1000 dpi. The highest resolution only works for the narrower widths, because the image would otherwise be too large for some browsers.
+- **Include title and transfer function:** turn this off if you'd rather write the caption yourself.
+
+The figure is saved as it looks on screen, with the same view, but always on a white background and with the legend drawn into the image. The file carries its physical size and resolution, so it comes out at the right size when you insert it into a document. The file is created in your browser and is not sent anywhere.
 
 ### Bode diagram
 

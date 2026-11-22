@@ -72,6 +72,12 @@ button.primary{background:var(--pz);border-color:var(--pz);color:var(--on-accent
 button.small{padding:4px 10px;font-size:.78rem}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>button{flex:1}
 .seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--bg)}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.capbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button.save{display:inline-flex;align-items:center;gap:5px}
+button.save svg{width:13px;height:13px;flex:none}
+.expgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 10px;align-items:center}
+.expgrid label{font-size:.8rem;color:var(--muted)}
 .seg.four{grid-template-columns:repeat(4,auto)}
 .seg.four button{white-space:nowrap;padding-inline:6px}
 .seg button{border:0;border-radius:0;background:transparent;padding:7px 4px;font-size:.8rem;line-height:1.25}
@@ -207,18 +213,44 @@ td.rhp{color:var(--bad)}
         <label class="check"><input type="checkbox" id="cDC"><span data-i18n="chk.dc">Lås DC-forsterkningen under redigering</span></label>
         <label class="check"><input type="checkbox" id="cAxes"><span data-i18n="chk.axes">Lås aksene i sprangresponsplottet</span></label>
       </section>
+
+      <section class="group">
+        <h2 data-i18n="h.export">Lagre figurer</h2>
+        <div class="seg three" role="radiogroup" id="fmt" data-i18n-aria="aria.fmt" aria-label="Filformat">
+          <button role="radio" data-v="pdf" aria-checked="true">PDF</button>
+          <button role="radio" data-v="png" aria-checked="false">PNG</button>
+          <button role="radio" data-v="jpeg" aria-checked="false">JPEG</button>
+        </div>
+        <div class="expgrid">
+          <label for="expW" data-i18n="lbl.expW">Bredde</label>
+          <select id="expW">
+            <option value="8.5" data-i18n="opt.w85">8.5 cm – én spalte</option>
+            <option value="12" data-i18n="opt.w12">12 cm</option>
+            <option value="17" selected data-i18n="opt.w17">17 cm – hel sidebredde</option>
+          </select>
+          <label for="expDpi" data-i18n="lbl.expDpi">Oppløsning</label>
+          <select id="expDpi">
+            <option value="500" selected>500 dpi</option>
+            <option value="600">600 dpi</option>
+            <option value="1000">1000 dpi</option>
+          </select>
+        </div>
+        <label class="check"><input type="checkbox" id="cExpTitle" checked><span data-i18n="chk.expTitle">Ta med tittel og overføringsfunksjon</span></label>
+        <p class="hint" data-i18n="hint.export">Trykk Lagre over plottet du vil ha. Figuren lagres slik den ser ut nå, med hvit bakgrunn og tegnforklaring.</p>
+      </section>
     </aside>
 
     <div class="work">
       <div class="plots">
         <figure class="plot">
           <div class="cap"><span><b id="pzTitle"></b><span class="unit" data-i18n="unit.pz">s-planet, rad/s</span></span>
-            <button id="fit" class="small" data-i18n="btn.fit">Tilpass visning</button></div>
+            <div class="capbtns"><button id="fit" class="small" data-i18n="btn.fit">Tilpass visning</button><button class="small save" data-plot="pz"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="btn.save">Lagre</span></button></div></div>
           <div class="cw"><canvas id="pz" tabindex="0" data-i18n-aria="aria.pz" aria-label="s-planet med flyttbare poler og nullpunkter"></canvas></div>
           <div class="legend" id="pzLegend"></div>
         </figure>
         <figure class="plot">
-          <div class="cap"><span><b id="stTitle"></b><span class="unit" data-i18n="unit.st">y(t) mot t i s</span></span></div>
+          <div class="cap"><span><b id="stTitle"></b><span class="unit" data-i18n="unit.st">y(t) mot t i s</span></span>
+            <div class="capbtns"><button class="small save" data-plot="st"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="btn.save">Lagre</span></button></div></div>
           <div class="cw"><canvas id="st" data-i18n-aria="aria.st" aria-label="Plott av sprangresponsen"></canvas></div>
           <div class="legend" id="stLegend"></div>
         </figure>
@@ -231,6 +263,7 @@ td.rhp{color:var(--bad)}
               <button role="radio" data-v="cl" aria-checked="false" data-i18n="bode.cl">Lukket sløyfe T(s)</button>
             </div>
             <label class="check"><input type="checkbox" id="cAsym"><span data-i18n="chk.asym">Asymptoter</span></label>
+            <button class="small save" data-plot="bd"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="btn.save">Lagre</span></button>
           </div>
         </div>
         <div class="cw bode"><canvas id="bd" data-i18n-aria="aria.bd" aria-label="Bodediagram med amplitude og fase"></canvas></div>
@@ -257,6 +290,14 @@ const I18N = {
     "title": "Pol- og nullpunktutforsker",
     "sub": "Skriv inn en overføringsfunksjon, dra polene og nullpunktene i s-planet, og se hvordan sprangresponsen og Bodediagrammet endrer seg.",
     "aria.lang": "Språk", "aria.controls": "Kontroller", "guide": "Brukerveiledning", "guide.title": "Åpner brukerveiledningen i en ny fane",
+    "h.export": "Lagre figurer", "aria.fmt": "Filformat", "lbl.expW": "Bredde", "lbl.expDpi": "Oppløsning",
+    "opt.w85": "8.5 cm – én spalte", "opt.w12": "12 cm", "opt.w17": "17 cm – hel sidebredde",
+    "chk.expTitle": "Ta med tittel og overføringsfunksjon",
+    "hint.export": "Trykk Lagre over plottet du vil ha. Figuren lagres slik den ser ut nå, med hvit bakgrunn og tegnforklaring.",
+    "btn.save": "Lagre", "file.pz": "s-planet", "file.st": "sprangrespons", "file.bd": "bodediagram",
+    "s.exporting": "Lager figuren …", "s.exported": "Lagret {file} ({w} × {h} piksler, {dpi} dpi).",
+    "s.exportBig": "Figuren blir for stor ({mp} megapiksler). Velg mindre bredde eller lavere oppløsning.",
+    "s.exportNone": "Ingen figur å lagre: rett opp overføringsfunksjonen først.", "s.exportFail": "Kunne ikke lage filen: {msg}",
     "privacy": "Denne siden teller besøk med GoatCounter. Tellingen bruker ingen informasjonskapsler, lagrer ingenting på enheten din og lagrer ikke IP-adressen din; bare samlede tall blir lagret. Det du skriver inn og beregner, blir i nettleseren din.",
     "h.tf": "Overføringsfunksjon", "lbl.num": "Teller N(s)", "lbl.den": "Nevner D(s)", "lbl.numShort": "Teller", "lbl.denShort": "Nevner",
     "btn.apply": "Bruk", "btn.reset": "Tilbakestill",
@@ -332,6 +373,14 @@ const I18N = {
     "title": "Pole–Zero Explorer",
     "sub": "Enter a transfer function, then drag its poles and zeros in the s-plane and watch the step response and Bode diagram change.",
     "aria.lang": "Language", "aria.controls": "Controls", "guide": "User guide", "guide.title": "Opens the user guide in a new tab",
+    "h.export": "Save figures", "aria.fmt": "File format", "lbl.expW": "Width", "lbl.expDpi": "Resolution",
+    "opt.w85": "8.5 cm – single column", "opt.w12": "12 cm", "opt.w17": "17 cm – full page width",
+    "chk.expTitle": "Include title and transfer function",
+    "hint.export": "Press Save above the plot you want. The figure is saved as it looks now, with a white background and legend.",
+    "btn.save": "Save", "file.pz": "s-plane", "file.st": "step-response", "file.bd": "bode-diagram",
+    "s.exporting": "Creating the figure…", "s.exported": "Saved {file} ({w} × {h} pixels, {dpi} dpi).",
+    "s.exportBig": "The figure would be too large ({mp} megapixels). Choose a smaller width or a lower resolution.",
+    "s.exportNone": "Nothing to save: fix the transfer function first.", "s.exportFail": "Could not create the file: {msg}",
     "privacy": "This page counts visits with GoatCounter. The counter uses no cookies, stores nothing on your device and does not store your IP address; only totals are kept. What you type and calculate stays in your browser.",
     "h.tf": "Transfer function", "lbl.num": "Numerator N(s)", "lbl.den": "Denominator D(s)", "lbl.numShort": "Numerator", "lbl.denShort": "Denominator",
     "btn.apply": "Apply", "btn.reset": "Reset",
@@ -851,9 +900,9 @@ function colors() { const cs = getComputedStyle(document.documentElement), g = n
     asym: g("--asym"), mono: g("--mono"), body: g("--body") }; }
 
 /* ======================================================================= drawing: s-plane */
-function drawPZ(c) {
-  const { ctx, w, h } = sizeCanvas(pzCv); if (!w || !h) return;
-  const v = S.view, X = x => w / 2 + (x - v.cx) / v.upp, Y = y => h / 2 - (y - v.cy) / v.upp;
+function drawPZ(c, tgt) {              // tgt = { ctx, w, h, view } when drawing a figure for saving
+  const { ctx, w, h } = tgt || sizeCanvas(pzCv); if (!w || !h) return;
+  const v = (tgt && tgt.view) || S.view, X = x => w / 2 + (x - v.cx) / v.upp, Y = y => h / 2 - (y - v.cy) / v.upp;
   const xmin = v.cx - w / 2 * v.upp, xmax = v.cx + w / 2 * v.upp, ymin = v.cy - h / 2 * v.upp, ymax = v.cy + h / 2 * v.upp;
   ctx.fillStyle = c.panel; ctx.fillRect(0, 0, w, h);
   const x0 = X(0), y0 = Y(0);
@@ -880,8 +929,11 @@ function drawPZ(c) {
       const a = 163 * Math.PI / 180; lab.push([`ωn ${fmtN(r, 3)}`, X(r * Math.cos(a)), Y(r * Math.sin(a))]); }
     ctx.restore();
     ctx.font = `10.5px ${c.mono}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const placed = [];                       // skip a label that would overlap one already drawn
     for (const [s, px, py] of lab) { if (px < 20 || px > w - 20 || py < 10 || py > h - 10) continue;
-      const tw = ctx.measureText(s).width; ctx.fillStyle = c.panel; ctx.globalAlpha = 0.85; ctx.fillRect(px - tw / 2 - 3, py - 7, tw + 6, 14);
+      const tw = ctx.measureText(s).width, bx = [px - tw / 2 - 3, py - 7, tw + 6, 14];
+      if (placed.some(q => bx[0] < q[0] + q[2] && q[0] < bx[0] + bx[2] && bx[1] < q[1] + q[3] && q[1] < bx[1] + bx[3])) continue;
+      placed.push(bx); ctx.fillStyle = c.panel; ctx.globalAlpha = 0.85; ctx.fillRect(px - tw / 2 - 3, py - 7, tw + 6, 14);
       ctx.globalAlpha = 1; ctx.fillStyle = c.muted; ctx.fillText(s, px, py); }
   }
   // axes
@@ -920,8 +972,8 @@ function diamond(ctx, x, y, s, fill, edge) { ctx.beginPath(); ctx.moveTo(x, y - 
   ctx.fillStyle = fill; ctx.fill(); if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = 1; ctx.stroke(); } }
 
 /* ======================================================================= drawing: step plot */
-function drawStep(c) {
-  const { ctx, w, h } = sizeCanvas(stCv); if (!w || !h) return;
+function drawStep(c, tgt) {
+  const { ctx, w, h } = tgt || sizeCanvas(stCv); if (!w || !h) return;
   ctx.fillStyle = c.panel; ctx.fillRect(0, 0, w, h);
   const st = S.step; if (!st || S.err) { ctx.fillStyle = c.muted; ctx.font = `13px ${c.body}`; ctx.textAlign = "center"; ctx.fillText(tr("cv.noResp"), w / 2, h / 2); return; }
   const L = 50, R = 12, T = 10, B = 26, pw = w - L - R, ph = h - T - B;
@@ -977,8 +1029,8 @@ function interp(t, y, tt) { const n = t.length, i = Math.min(n - 2, Math.max(0, 
 /* ======================================================================= drawing: Bode */
 const logInterp = (B, arr, om) => { const N = B.w.length, f = (Math.log10(om) - B.a) / (B.b - B.a) * (N - 1);
   if (f <= 0) return arr[0]; if (f >= N - 1) return arr[N - 1]; const i = Math.floor(f); return arr[i] + (f - i) * (arr[i + 1] - arr[i]); };
-function drawBode(c) {
-  const { ctx, w, h } = sizeCanvas(bdCv); if (!w || !h) return;
+function drawBode(c, tgt) {
+  const { ctx, w, h } = tgt || sizeCanvas(bdCv); if (!w || !h) return;
   ctx.fillStyle = c.panel; ctx.fillRect(0, 0, w, h);
   const B = S.bode;
   if (!B || S.err) { ctx.fillStyle = c.muted; ctx.font = `13px ${c.body}`; ctx.textAlign = "center"; ctx.fillText(tr("cv.noFreq"), w / 2, h / 2); return; }
@@ -1086,13 +1138,41 @@ const icon = {
   band: `<svg viewBox="0 0 18 12"><rect x="1" y="2.5" width="16" height="7" fill="var(--band)"/><path d="M1 6h16" stroke="var(--ok)" stroke-dasharray="2 2" fill="none"/></svg>`,
   peak: `<svg viewBox="0 0 18 12"><circle cx="9" cy="6" r="4" fill="var(--cl)"/></svg>`,
   ts: `<svg viewBox="0 0 18 12"><path d="M9 0v12" stroke="var(--ok)" stroke-width="2.4"/></svg>`,
+  corner: `<svg viewBox="0 0 18 12"><path d="M9 0v12" stroke="var(--asym)" stroke-dasharray="1 2.5" stroke-width="1.4"/></svg>`,
 };
 const chip = (k, s) => `<span>${icon[k]}${s}</span>`;
 function frac(n, d) { return `<span class="frac"><span>${n}</span><span>${d}</span></span>`; }
+function plotTitle(which) {
+  const B = S.bode;
+  if (which === "pz") return tr("pzTitle", { H: S.mode === "open" ? "G" : "T" });
+  if (which === "st") return tr(S.mode === "open" ? "stTitle.open" : "stTitle.closed");
+  return tr(B ? (B.of === "loop" ? "bdTitle.loop" : "bdTitle.cl") : "bdTitle");
+}
+function legendItems(which) {
+  const H = S.mode === "open" ? "G" : "T", st = S.step, B = S.bode, out = [];
+  if (which === "pz") {
+    out.push(["pole", tr("lg.poles", { H })], ["zero", tr("lg.zeros", { H })]);
+    if (S.mode === "open") out.push(["cl", tr("lg.cl", { K: fmtN(S.K, 3) })]);
+    if (S.ref) out.push(["ref", tr("lg.ref")]);
+  } else if (which === "st") {
+    out.push(["y", "y(t)"], ["u", tr("lg.input")]);
+    if (st && st.stab === "stable") out.push(["band", tr("lg.band")]);
+    if (st && st.m && isFinite(st.m.tp)) out.push(["peak", tr("lg.peak")]);
+    if (st && st.m && isFinite(st.m.ts) && st.m.ts > 0) out.push(["ts", tr("lg.ts")]);
+    if (S.ref) out.push(["r", tr("lg.ref")]);
+    if (st && st.yo) out.push(["ol", tr("lg.ol")]);
+  } else {
+    out.push(["y", tr("lg.exact")]);
+    if (B && B.as) out.push(["asym", tr("lg.asym")], ["corner", tr("lg.corners")]);
+    if (B && B.of === "loop" && S.margins && (S.margins.pm || S.margins.gm)) out.push(["marg", tr("lg.margins")]);
+    if (B && S.ref && S.ref.bode && S.ref.bode.of === B.of) out.push(["r", tr("lg.ref")]);
+  }
+  return out;
+}
 function updateDOM() {
   const H = S.mode === "open" ? "G" : "T", sys = S.sys, st = S.step;
-  $("pzTitle").textContent = tr("pzTitle", { H });
-  $("stTitle").textContent = tr(S.mode === "open" ? "stTitle.open" : "stTitle.closed");
+  $("pzTitle").textContent = plotTitle("pz");
+  $("stTitle").textContent = plotTitle("st");
   $("gainGroup").hidden = S.mode !== "open";
   $("modeHint").textContent = tr(S.mode === "open" ? "modeHint.open" : "modeHint.closed");
   // transfer functions
@@ -1103,27 +1183,13 @@ function updateDOM() {
   }
   $("tf").innerHTML = tf;
   // legends
-  let lg = chip("pole", tr("lg.poles", { H })) + chip("zero", tr("lg.zeros", { H }));
-  if (S.mode === "open") lg += chip("cl", tr("lg.cl", { K: fmtN(S.K, 3) }));
-  if (S.ref) lg += chip("ref", tr("lg.ref"));
-  $("pzLegend").innerHTML = lg;
-  let sl = chip("y", "y(t)") + chip("u", tr("lg.input"));
-  if (st && st.stab === "stable") sl += chip("band", tr("lg.band"));
-  if (st && st.m && isFinite(st.m.tp)) sl += chip("peak", tr("lg.peak"));
-  if (st && st.m && isFinite(st.m.ts) && st.m.ts > 0) sl += chip("ts", tr("lg.ts"));
-  if (S.ref) sl += chip("r", tr("lg.ref"));
-  if (st && st.yo) sl += chip("ol", tr("lg.ol"));
-  $("stLegend").innerHTML = sl;
-  // Bode controls and legend
+  for (const [id, which] of [["pzLegend", "pz"], ["stLegend", "st"], ["bdLegend", "bd"]])
+    $(id).innerHTML = legendItems(which).map(([k, l]) => chip(k, l)).join("");
+  // Bode controls
   const B = S.bode;
   $("bodeOf").hidden = S.mode !== "open";
   for (const b of $("bodeOf").children) b.setAttribute("aria-checked", String(b.dataset.v === S.bodeOf));
-  $("bdTitle").textContent = tr(B ? (B.of === "loop" ? "bdTitle.loop" : "bdTitle.cl") : "bdTitle");
-  let bl = chip("y", tr("lg.exact"));
-  if (B && B.as) bl += chip("asym", tr("lg.asym")) + `<span><svg viewBox="0 0 18 12"><path d="M9 0v12" stroke="var(--asym)" stroke-dasharray="1 2.5" stroke-width="1.4"/></svg>${tr("lg.corners")}</span>`;
-  if (B && B.of === "loop" && S.margins && (S.margins.pm || S.margins.gm)) bl += chip("marg", tr("lg.margins"));
-  if (B && S.ref && S.ref.bode && S.ref.bode.of === B.of) bl += chip("r", tr("lg.ref"));
-  $("bdLegend").innerHTML = bl;
+  $("bdTitle").textContent = plotTitle("bd");
   // metrics
   if (S.err || !st) $("metrics").innerHTML = `<h3>${tr("m.title")}</h3><p class="none">${tr("m.noResp")}</p>`;
   else {
@@ -1157,6 +1223,178 @@ function updateDOM() {
   tbl += sec(tr("tbl.zeros", { H }), S.items.filter(r => r.kind === "z"));
   if (S.mode === "open" && sys && !S.err) tbl += sec(tr("tbl.cl"), groupRoots(sys.pC, "p"));
   $("roots").innerHTML = tbl;
+}
+
+/* ======================================================================= saving figures
+   The chosen plot is drawn again on an off-screen canvas at print size (1 drawing unit = 1/96 inch, so
+   text keeps the same physical size at every width) and scaled up to the chosen resolution. The view is
+   the same as on screen. PNG and JPEG files get the resolution written into their headers (pHYs / JFIF);
+   PDF files get the image on a page of exactly the figure's size. Nothing leaves the browser. */
+const S_EXP = { fmt: "pdf", w: 17, dpi: 500, title: true };
+const MAX_PIXELS = 16.7e6;               // largest canvas every browser (including iPhone/iPad) can create
+const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const supPow = s => s.replace(/\^(\d+)/g, (m, d) => [...d].map(ch => SUP[ch]).join(""));
+const wrapSum = s => (/ [+-] /.test(s) ? `(${s})` : s);
+function tfLine() {
+  const H = S.mode === "open" ? "G" : "T";
+  let s = `${H}(s) = ${wrapSum(polyText(S.sys.numH))} / ${wrapSum(polyText(S.sys.denH))}`;
+  if (S.mode === "open") s += `,   K = ${fmtN(S.K, 3)}`;
+  return minus(supPow(s));
+}
+function legendIcon(ctx, kind, x, y, c) {   // an 18 × 12 sample, (x, y) = left edge, vertical centre
+  const line = (col, lw, dash) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(x + 1, y); ctx.lineTo(x + 17, y); ctx.stroke(); ctx.setLineDash([]); };
+  const vline = (col, lw, dash) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(x + 9, y - 6); ctx.lineTo(x + 9, y + 6); ctx.stroke(); ctx.setLineDash([]); };
+  ctx.save();
+  switch (kind) {
+    case "pole": ctx.strokeStyle = c.pz; ctx.lineWidth = 2.2; cross(ctx, x + 9, y, 4); break;
+    case "ref": ctx.strokeStyle = c.ref; ctx.lineWidth = 1.6; cross(ctx, x + 9, y, 4); break;
+    case "zero": ctx.strokeStyle = c.pz; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x + 9, y, 4.3, 0, 2 * Math.PI); ctx.stroke(); break;
+    case "cl": diamond(ctx, x + 9, y, 4.5, c.cl, null); break;
+    case "y": line(c.pz, 2.4); break;
+    case "u": line(c.muted, 1.3, [4, 3]); break;
+    case "r": line(c.ref, 1.8, [5, 3]); break;
+    case "ol": line(c.ol, 1.8, [2, 2.5]); break;
+    case "asym": line(c.asym, 1.9, [5, 3]); break;
+    case "band": ctx.fillStyle = c.band; ctx.fillRect(x + 1, y - 3.5, 16, 7); line(c.ok, 1, [2, 2]); break;
+    case "peak": ctx.fillStyle = c.cl; ctx.beginPath(); ctx.arc(x + 9, y, 4, 0, 2 * Math.PI); ctx.fill(); break;
+    case "ts": vline(c.ok, 2.4); break;
+    case "corner": vline(c.asym, 1.4, [1, 2.5]); break;
+    case "marg": vline(c.cl, 2); break;
+  }
+  ctx.restore();
+}
+function exportColors() {                // always the light palette on a white page, whatever the screen theme
+  const root = document.documentElement, prev = root.getAttribute("data-theme");
+  root.setAttribute("data-theme", "light");
+  const c = colors();
+  if (prev === null) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", prev);
+  c.panel = "#ffffff";
+  return c;
+}
+function layoutLegend(ctx, items, width, font) {
+  ctx.font = font; const rows = [[]]; let x = 0;
+  for (const [k, l] of items) {
+    const iw = 18 + 5 + ctx.measureText(l).width;
+    if (x > 0 && x + iw > width) { rows.push([]); x = 0; }
+    rows[rows.length - 1].push({ k, l, x }); x += iw + 14;
+  }
+  return rows;
+}
+function renderFigure(which, opt) {
+  const aspect = { pz: 0.75, st: 0.6, bd: 0.75 }[which];   // fixed, report-friendly height / width
+  const scale = opt.dpi / 96, Wl = opt.w / 2.54 * 96, pad = 6, pw = Wl - 2 * pad, ph = pw * aspect;
+  const c = exportColors();
+  const fTitle = `600 13px ${c.body}`, fSub = `11px ${c.mono}`, fLeg = `10.5px ${c.body}`;
+  const meas = document.createElement("canvas").getContext("2d");
+  const rows = layoutLegend(meas, legendItems(which), pw, fLeg);
+  const topH = opt.title ? 40 : 0, Hl = pad + topH + ph + 8 + rows.length * 16 + pad;
+  const W = Math.round(Wl * scale), H = Math.round(Hl * scale);
+  if (W * H > MAX_PIXELS) return { tooBig: (W * H / 1e6).toFixed(1) };
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(W / Wl, 0, 0, H / Hl, 0, 0);
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, Wl, Hl);
+  let y = pad;
+  if (opt.title) {
+    ctx.fillStyle = c.ink; ctx.font = fTitle; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillText(plotTitle(which), pad, y + 13);
+    ctx.fillStyle = c.muted; ctx.font = fSub; ctx.fillText(tfLine(), pad, y + 31);
+    y += topH;
+  }
+  const saved = [S.hover, S.stepHover, S.bodeHover];
+  S.hover = null; S.stepHover = null; S.bodeHover = null;
+  ctx.save(); ctx.translate(pad, y);
+  ctx.beginPath(); ctx.rect(0, 0, pw, ph); ctx.clip();     // keep grid lines and shading inside the plot
+  try {
+    if (which === "pz") {
+      // same centre as on screen, scaled so that everything visible on screen is also in the figure
+      const sw = pzCv.clientWidth || pw, sh = pzCv.clientHeight || ph;
+      drawPZ(c, { ctx, w: pw, h: ph, view: { cx: S.view.cx, cy: S.view.cy, upp: S.view.upp * Math.max(sw / pw, sh / ph) } });
+      ctx.strokeStyle = c.line; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.strokeRect(0.5, 0.5, pw - 1, ph - 1);
+    } else if (which === "st") drawStep(c, { ctx, w: pw, h: ph });
+    else drawBode(c, { ctx, w: pw, h: ph });
+  } finally { ctx.restore(); [S.hover, S.stepHover, S.bodeHover] = saved; }
+  y += ph + 8;
+  ctx.font = fLeg; ctx.textBaseline = "middle"; ctx.textAlign = "left";
+  for (const row of rows) {
+    for (const it of row) { legendIcon(ctx, it.k, pad + it.x, y + 7, c); ctx.fillStyle = c.muted; ctx.font = fLeg; ctx.fillText(it.l, pad + it.x + 23, y + 7.5); }
+    y += 16;
+  }
+  return { cv, Wl, Hl };
+}
+const toBlob = (cv, type, q) => new Promise((res, rej) => cv.toBlob(b => (b ? res(b) : rej(new Error("toBlob"))), type, q));
+let CRC_T = null;
+function crc32(bytes) {
+  if (!CRC_T) { CRC_T = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; CRC_T[n] = c >>> 0; } }
+  let c = 0xffffffff; for (const b of bytes) c = CRC_T[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0;
+}
+function pngWithDpi(buf, dpi) {          // insert a pHYs chunk (pixels per metre) right after IHDR
+  const src = new Uint8Array(buf), ppm = Math.round(dpi / 0.0254), chunk = new Uint8Array(21), dv = new DataView(chunk.buffer);
+  dv.setUint32(0, 9); chunk.set([0x70, 0x48, 0x59, 0x73], 4); dv.setUint32(8, ppm); dv.setUint32(12, ppm); chunk[16] = 1;
+  dv.setUint32(17, crc32(chunk.subarray(4, 17)));
+  const out = new Uint8Array(src.length + 21); out.set(src.subarray(0, 33)); out.set(chunk, 33); out.set(src.subarray(33), 54);
+  return out;
+}
+function jpegWithDpi(buf, dpi) {         // write the density into the JFIF header (adding one if missing)
+  let b = new Uint8Array(buf);
+  const isJfif = b[2] === 0xff && b[3] === 0xe0 && String.fromCharCode(...b.subarray(6, 10)) === "JFIF";
+  if (!isJfif) { const app0 = new Uint8Array([0xff, 0xe0, 0, 16, 0x4a, 0x46, 0x49, 0x46, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0]);
+    const out = new Uint8Array(b.length + 18); out.set(b.subarray(0, 2)); out.set(app0, 2); out.set(b.subarray(2), 20); b = out; }
+  b[13] = 1; b[14] = dpi >> 8; b[15] = dpi & 255; b[16] = dpi >> 8; b[17] = dpi & 255;
+  return b;
+}
+async function pdfOf(cv, wPt, hPt) {    // one page of the figure's exact size holding the image
+  const W = cv.width, H = cv.height;
+  let img, filter;
+  if (typeof CompressionStream !== "undefined") {   // lossless (Flate); older browsers fall back to JPEG
+    const rgba = cv.getContext("2d").getImageData(0, 0, W, H).data, rgb = new Uint8Array(W * H * 3);
+    for (let i = 0, j = 0; i < rgba.length; i += 4) { rgb[j++] = rgba[i]; rgb[j++] = rgba[i + 1]; rgb[j++] = rgba[i + 2]; }
+    img = new Uint8Array(await new Response(new Blob([rgb]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer());
+    filter = "/FlateDecode";
+  } else { img = new Uint8Array(await (await toBlob(cv, "image/jpeg", 0.95)).arrayBuffer()); filter = "/DCTDecode"; }
+  const enc = new TextEncoder(), parts = [], off = [];
+  let len = 0;
+  const push = x => { const u = typeof x === "string" ? enc.encode(x) : x; parts.push(u); len += u.length; };
+  const obj = (n, body) => { off[n] = len; push(`${n} 0 obj\n${body}\nendobj\n`); };
+  const wp = wPt.toFixed(2), hp = hPt.toFixed(2), content = `q ${wp} 0 0 ${hp} 0 0 cm /Im0 Do Q`;
+  push("%PDF-1.4\n%âãÏÓ\n");
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wp} ${hp}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+  off[4] = len;
+  push(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter ${filter} /Length ${img.length} >>\nstream\n`);
+  push(img); push("\nendstream\nendobj\n");
+  obj(5, `<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+  obj(6, "<< /Producer (ELE204 Pole-Zero Explorer) >>");
+  const xref = len;
+  push(`xref\n0 7\n0000000000 65535 f \n${off.slice(1).map(o => String(o).padStart(10, "0") + " 00000 n \n").join("")}`
+    + `trailer\n<< /Size 7 /Root 1 0 R /Info 6 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts, { type: "application/pdf" });
+}
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = name; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+let exporting = false;
+async function saveFigure(which) {
+  if (exporting) return;
+  if (S.err || !S.sys) { say("s.exportNone", null, "bad"); return; }
+  exporting = true; say("s.exporting");
+  try {
+    await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));   // let the status line paint first
+    const opt = { ...S_EXP }, fig = renderFigure(which, opt);
+    if (fig.tooBig) { say("s.exportBig", { mp: fig.tooBig }, "bad"); return; }
+    let blob;
+    if (opt.fmt === "png") blob = new Blob([pngWithDpi(await (await toBlob(fig.cv, "image/png")).arrayBuffer(), opt.dpi)], { type: "image/png" });
+    else if (opt.fmt === "jpeg") blob = new Blob([jpegWithDpi(await (await toBlob(fig.cv, "image/jpeg", 0.95)).arrayBuffer(), opt.dpi)], { type: "image/jpeg" });
+    else blob = await pdfOf(fig.cv, fig.Wl * 0.75, fig.Hl * 0.75);
+    const d = new Date(), two = n => String(n).padStart(2, "0");
+    const name = `${tr("file." + which)}_${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}.${opt.fmt === "jpeg" ? "jpg" : opt.fmt}`;
+    downloadBlob(blob, name);
+    say("s.exported", { file: name, w: fig.cv.width, h: fig.cv.height, dpi: opt.dpi }, "good");
+  } catch (e) { say("s.exportFail", { msg: errText(e) }, "bad"); }
+  finally { exporting = false; }
 }
 
 /* ======================================================================= render loop */
@@ -1322,6 +1560,12 @@ $("freeze").addEventListener("click", () => { if (!S.step || S.err) return;
     bode: S.bode ? { of: S.bode.of, label: S.bode.label, w: S.bode.w.slice(), mag: S.bode.mag.slice(), ph: S.bode.ph.slice() } : null };
   say("s.frozen", null, "good"); schedule(); });
 $("clear").addEventListener("click", () => { S.ref = null; say("s.cleared"); schedule(); });
+for (const b of document.querySelectorAll("button.save")) b.addEventListener("click", () => saveFigure(b.dataset.plot));
+$("fmt").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S_EXP.fmt = b.dataset.v;
+  for (const x of $("fmt").children) x.setAttribute("aria-checked", String(x === b)); });
+$("expW").addEventListener("change", e => { S_EXP.w = Number(e.target.value); });
+$("expDpi").addEventListener("change", e => { S_EXP.dpi = Number(e.target.value); });
+$("cExpTitle").addEventListener("change", e => { S_EXP.title = e.target.checked; });
 $("fit").addEventListener("click", () => { S.needFit = true; schedule(); });
 const sel = $("preset");
 function fillPresets() { const v = sel.value;
