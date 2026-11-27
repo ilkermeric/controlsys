@@ -19,7 +19,7 @@ Siden er på norsk (bokmål). Med bryteren **Norsk | English** øverst kan du by
 | Panel | Innhold |
 |---|---|
 | **s-planet** | Poler (×) og nullpunkter (○) for den inntastede overføringsfunksjonen. I modusen åpen sløyfe vises også polene i lukket sløyfe (♦). Et ζ- og ωn-rutenett kan vise linjer med konstant relativ demping og udempet egenfrekvens. |
-| **Sprangrespons** | Responsen på et enhetssprang, med sluttverdi, ±2 %-bånd, toppunkt og innsvingningstid markert. |
+| **Sprangrespons** | Responsen på et sprang med høyde *A* (1 som standard), med sluttverdi, ±2 %-bånd, toppunkt og innsvingningstid markert. |
 | **Bodediagram** | Amplitude (dB) og fase (°) mot frekvens (rad/s, logaritmisk skala), med rettlinjede asymptoter som tillegg. I modusen åpen sløyfe vises også forsterknings- og fasemarginen. |
 | **Tabeller** | Nøkkeltall for sprangresponsen, stabilitetsmarginer og en tabell over alle poler og nullpunkter med ζ, ωn og tidskonstant τ. |
 
@@ -30,6 +30,8 @@ Siden er på norsk (bokmål). Med bryteren **Norsk | English** øverst kan du by
    - **Åpen sløyfe G(s):** sløyfen lukkes med negativ enhetstilbakekobling, T(s) = K·G(s) / (1 + K·G(s)). Endre sløyfeforsterkningen med glidebryteren for **K**.
    - **Lukket sløyfe T(s):** sprangresponsen og Bodediagrammet til T(s) vises direkte.
 3. Dra poler og nullpunkter i s-planet og se hvordan de andre plottene endrer seg.
+
+Under **Inngangssprang** kan du endre sprangets høyde *A*, slik at inngangen blir *u*(*t*) = *A* for *t* ≥ 0. Sluttverdien og det stasjonære avviket skaleres med *A*, mens oversving, topptid, stigetid og innsvingningstid er de samme for alle *A*, fordi systemet er lineært. Negative verdier er tillatt.
 
 Du kan også starte fra et av systemene i nedtrekkslisten **Eksempelsystemer**.
 
@@ -93,8 +95,8 @@ Figuren lagres slik den ser ut på skjermen, med samme utsnitt, men alltid med h
 
 | Nøkkeltall | Definisjon |
 |---|---|
-| Sluttverdi y(∞) | DC-forsterkningen til systemet som får spranget |
-| Stasjonært avvik | 1 − y(∞) (modusen åpen sløyfe, enhetstilbakekobling) |
+| Sluttverdi y(∞) | *A* ganger DC-forsterkningen til systemet som får spranget |
+| Stasjonært avvik | *A* − y(∞) (modusen åpen sløyfe, enhetstilbakekobling) |
 | Oversving | (toppverdi − sluttverdi) / sluttverdi, i % |
 | Topptid | tidspunktet for responsens høyeste punkt |
 | Stigetid | tiden fra 10 % til 90 % av sluttverdien |
@@ -150,7 +152,7 @@ The page opens in Norwegian (Bokmål). Use the **Norsk | English** switch at the
 | Panel | Contents |
 |---|---|
 | **s-plane** | Poles (×) and zeros (○) of the entered transfer function. In open-loop mode, the closed-loop poles are also shown (♦). An optional ζ / ωn grid shows lines of constant damping ratio and natural frequency. |
-| **Step response** | Unit-step response, with the final value, ±2 % band, peak and settling time marked. |
+| **Step response** | Response to a step of height *A* (1 by default), with the final value, ±2 % band, peak and settling time marked. |
 | **Bode diagram** | Magnitude (dB) and phase (°) against frequency (rad/s, log scale), with optional straight-line asymptotes. In open-loop mode the gain and phase margins are also shown. |
 | **Read-outs** | Step-response metrics, stability margins, and a table of every pole and zero with its ζ, ωn and time constant τ. |
 
@@ -161,6 +163,8 @@ The page opens in Norwegian (Bokmål). Use the **Norsk | English** switch at the
    - **Open loop G(s):** the loop is closed with unity negative feedback, T(s) = K·G(s) / (1 + K·G(s)). Use the **K** slider to change the loop gain.
    - **Closed loop T(s):** the step response and Bode diagram of T(s) are shown directly.
 3. Drag poles and zeros in the s-plane and watch the other plots change.
+
+Under **Input step** you can change the step height *A*, so the input becomes *u*(*t*) = *A* for *t* ≥ 0. The final value and steady-state error scale with *A*, while overshoot, peak time, rise time and settling time are the same for every *A*, because the system is linear. Negative values are allowed.
 
 You can also start from one of the **Example systems** in the drop-down list.
 
@@ -224,8 +228,8 @@ The figure is saved as it looks on screen, with the same view, but always on a w
 
 | Metric | Definition used |
 |---|---|
-| Final value y(∞) | DC gain of the system being stepped |
-| Steady-state error | 1 − y(∞) (open-loop mode, unity feedback) |
+| Final value y(∞) | *A* times the DC gain of the system being stepped |
+| Steady-state error | *A* − y(∞) (open-loop mode, unity feedback) |
 | Overshoot | (peak − final value) / final value, in % |
 | Peak time | time of the highest point of the response |
 | Rise time | time from 10 % to 90 % of the final value |

@@ -191,6 +191,15 @@ td.rhp{color:var(--bad)}
       </section>
 
       <section class="group">
+        <h2 data-i18n="h.step">Inngangssprang</h2>
+        <div class="krow">
+          <label class="f" for="stepA" data-i18n="lbl.stepA">Sprangets høyde A</label>
+          <input type="number" id="stepA" value="1" step="any">
+        </div>
+        <p class="hint" data-i18n-html="hint.stepA"></p>
+      </section>
+
+      <section class="group">
         <h2 data-i18n="h.tool">Redigeringsverktøy</h2>
         <div class="seg four" role="radiogroup" data-i18n-aria="aria.tool" aria-label="Redigeringsverktøy" id="tool">
           <button role="radio" data-v="move" aria-checked="true" data-i18n="tool.move">Flytt</button>
@@ -325,12 +334,12 @@ const I18N = {
     "stTitle.open": "Sprangrespons for den lukkede sløyfen", "stTitle.closed": "Sprangrespons for T(s)",
     "bdTitle.loop": "Bodediagram for sløyfen K·G(jω)", "bdTitle.cl": "Bodediagram for T(jω)", "bdTitle": "Bodediagram",
     "lg.poles": "poler for {H}(s)", "lg.zeros": "nullpunkter for {H}(s)", "lg.cl": "poler i lukket sløyfe (K = {K})", "lg.ref": "referanse",
-    "lg.input": "inngang u(t) = 1", "lg.band": "sluttverdi ± 2 %", "lg.peak": "toppunkt", "lg.ts": "innsvingningstid",
+    "lg.input": "inngang u(t) = {A}", "lg.band": "sluttverdi ± 2 %", "lg.peak": "toppunkt", "lg.ts": "innsvingningstid",
     "lg.ol": "sprangrespons for K·G(s) i åpen sløyfe", "lg.exact": "eksakt", "lg.asym": "rettlinjede asymptoter",
     "lg.corners": "knekkfrekvenser", "lg.margins": "forsterknings- og fasemargin",
     "m.title": "Nøkkeltall for sprangresponsen", "m.noResp": "Ingen respons: rett opp overføringsfunksjonen først.",
     "stab.stable": "Stabil", "stab.marginal": "Marginalt stabil", "stab.unstable": "Ustabil",
-    "m.final": "Sluttverdi y(∞)", "m.ess": "Stasjonært avvik", "m.os": "Oversving", "m.tp": "Topptid",
+    "m.final": "Sluttverdi y(∞)", "m.ess": "Stasjonært avvik A − y(∞)", "m.os": "Oversving", "m.tp": "Topptid",
     "m.tr": "Stigetid 10–90 %", "m.ts": "Innsvingningstid 2 %", "m.us": "Undersving",
     "m.unstable": "En pol ligger i høyre halvplan, så responsen vokser uten grense.",
     "m.marginal": "Poler på den imaginære aksen: responsen svinger seg ikke inn.",
@@ -355,6 +364,9 @@ const I18N = {
     "s.splitP": "Paret havnet på den reelle aksen og ble delt i to reelle poler.",
     "s.splitZ": "Paret havnet på den reelle aksen og ble delt i to reelle nullpunkter.",
     "s.kPositive": "K må være et positivt tall.",
+    "h.step": "Inngangssprang", "lbl.stepA": "Sprangets høyde A",
+    "hint.stepA": "Inngangen er <i>u</i>(<i>t</i>) = <i>A</i> for <i>t</i> ≥ 0. Sluttverdien og det stasjonære avviket skaleres med <i>A</i>, mens oversving og tider er de samme for alle <i>A</i>.",
+    "s.stepA": "Sprangets høyde må være et tall forskjellig fra null.", "s.stepAset": "Sprangets høyde er satt til A = {A}.",
     "s.frozen": "Referansen er frosset i grått. Flytt nå poler eller nullpunkter for å sammenligne.", "s.cleared": "Referansen er fjernet.",
     "e.char": "uventet tegn «{ch}» (bare s, tall og + − * / ^ ( ) er tillatt)",
     "e.comma": "bruk punktum som desimaltegn (skriv 0.5, ikke 0,5)",
@@ -399,21 +411,21 @@ const I18N = {
     "h.compare": "Compare", "btn.freeze": "Freeze reference", "btn.clear": "Clear",
     "chk.dc": "Lock DC gain while editing", "chk.axes": "Lock step-plot axes",
     "unit.pz": "s-plane, rad/s", "btn.fit": "Fit view", "aria.pz": "s-plane with draggable poles and zeros",
-    "unit.st": "y(t) vs t in s", "aria.st": "Unit-step response plot",
+    "unit.st": "y(t) vs t in s", "aria.st": "Step response plot",
     "unit.bd": "ω in rad/s", "aria.bodeOf": "Transfer function shown in the Bode diagram",
     "bode.loop": "Loop K·G(s)", "bode.cl": "Closed loop T(s)", "chk.asym": "Asymptotes", "aria.bd": "Bode magnitude and phase plots",
     "h.roots": "Poles and zeros",
     "foot": "Open-loop mode closes the loop with unity negative feedback, T(s) = K·G(s) / (1 + K·G(s)). Step responses are computed exactly with a zero-order-hold discretisation of the state-space model. Bode asymptotes are the textbook straight-line approximations: the magnitude slope changes by ±20 dB/decade at each real corner frequency and ±40 dB/decade at each complex pair (at ω<sub>n</sub>); the phase steps at each corner frequency, by ±90° for a real root and ±180° for a complex pair.",
     "pzTitle": "Poles and zeros of {H}(s)",
-    "stTitle.open": "Unit-step response of the closed loop", "stTitle.closed": "Unit-step response of T(s)",
+    "stTitle.open": "Step response of the closed loop", "stTitle.closed": "Step response of T(s)",
     "bdTitle.loop": "Bode diagram of the loop K·G(jω)", "bdTitle.cl": "Bode diagram of T(jω)", "bdTitle": "Bode diagram",
     "lg.poles": "poles of {H}(s)", "lg.zeros": "zeros of {H}(s)", "lg.cl": "closed-loop poles (K = {K})", "lg.ref": "reference",
-    "lg.input": "input u(t) = 1", "lg.band": "final value ± 2 %", "lg.peak": "peak", "lg.ts": "settling time",
+    "lg.input": "input u(t) = {A}", "lg.band": "final value ± 2 %", "lg.peak": "peak", "lg.ts": "settling time",
     "lg.ol": "open-loop step of K·G(s)", "lg.exact": "exact", "lg.asym": "straight-line asymptotes",
     "lg.corners": "corner frequencies", "lg.margins": "gain and phase margins",
     "m.title": "Step-response metrics", "m.noResp": "No response: fix the transfer function first.",
     "stab.stable": "Stable", "stab.marginal": "Marginally stable", "stab.unstable": "Unstable",
-    "m.final": "Final value y(∞)", "m.ess": "Steady-state error", "m.os": "Overshoot", "m.tp": "Peak time",
+    "m.final": "Final value y(∞)", "m.ess": "Steady-state error A − y(∞)", "m.os": "Overshoot", "m.tp": "Peak time",
     "m.tr": "Rise time 10–90 %", "m.ts": "Settling time 2 %", "m.us": "Undershoot",
     "m.unstable": "A pole is in the right half-plane, so the response grows without bound.",
     "m.marginal": "Poles on the imaginary axis: the response does not settle.",
@@ -438,6 +450,9 @@ const I18N = {
     "s.splitP": "The pair landed on the real axis and split into two real poles.",
     "s.splitZ": "The pair landed on the real axis and split into two real zeros.",
     "s.kPositive": "K must be a positive number.",
+    "h.step": "Input step", "lbl.stepA": "Step height A",
+    "hint.stepA": "The input is <i>u</i>(<i>t</i>) = <i>A</i> for <i>t</i> ≥ 0. The final value and steady-state error scale with <i>A</i>, while overshoot and the times are the same for every <i>A</i>.",
+    "s.stepA": "The step height must be a non-zero number.", "s.stepAset": "Step height set to A = {A}.",
     "s.frozen": "Reference frozen in grey. Now move poles or zeros to compare.", "s.cleared": "Reference cleared.",
     "e.char": "unexpected character “{ch}” (only s, numbers and + − * / ^ ( ) are allowed)",
     "e.comma": "use a decimal point (write 0.5, not 0,5)",
@@ -711,7 +726,7 @@ const PRESETS = [
   { key: "p.nmp", f: "T = (2−s) / (s+1)(s+2)", num: "2 - s", den: "(s+1)(s+2)", mode: "closed", K: 1 },
 ];
 const S = {
-  items: [], k: 1, K: 1, mode: "open", tool: "move",
+  items: [], k: 1, K: 1, A: 1, mode: "open", tool: "move",
   showAsym: false, bodeOf: "loop", bode: null, margins: null, bodeHover: null, showGrid: true, showOL: false, lockDC: false, lockAxes: false, lockedView: null,
   ref: null, applied: null, sys: null, err: null, step: null,
   view: { cx: -1, cy: 0, upp: 0.01 }, needFit: true, fitIfOut: false,
@@ -765,16 +780,17 @@ function computeStep() {
   const wmax = Math.max(0, ...sys.pC.map(r => Math.hypot(r[0], r[1])));
   const N = Math.round(Math.min(6000, Math.max(1200, 60 * t1 * wmax / (2 * Math.PI))));
   const t = Float64Array.from({ length: N }, (_, i) => t1 * i / (N - 1));
-  const y = stepResponse(sys.numC, sys.denC, t);
+  const A = S.A;                          // step height: the system is linear, so the response is A times the unit-step response
+  const y = stepResponse(scaleP(sys.numC, A), sys.denC, t);
   let yo = null;
-  if (S.mode === "open" && S.showOL) yo = stepResponse(scaleP(sys.numH, S.K), sys.denH, t);
+  if (S.mode === "open" && S.showOL) yo = stepResponse(scaleP(sys.numH, S.K * A), sys.denH, t);
   const stab = classify(sys.pC);
-  const yss = stab === "stable" ? sys.numC[sys.numC.length - 1] / sys.denC[sys.denC.length - 1] : NaN;
+  const yss = stab === "stable" ? A * sys.numC[sys.numC.length - 1] / sys.denC[sys.denC.length - 1] : NaN;
   const m = stab === "stable" ? stepMetrics(t, y, yss) : null;
   let y0, y1;
   if (S.lockAxes && S.lockedView) ({ y0, y1 } = S.lockedView);
   else {
-    let lo = 0, hi = 1;
+    let lo = Math.min(0, A), hi = Math.max(0, A);
     const take = arr => { for (const v of arr) if (isFinite(v)) { if (v < lo) lo = v; if (v > hi) hi = v; } };
     take(y); if (S.ref) take(S.ref.y);
     if (yo && classify(rootsOf("p")) === "stable") take(yo);
@@ -998,7 +1014,7 @@ function drawStep(c, tgt) {
     ctx.strokeStyle = c.ok; ctx.setLineDash([2, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, Y(st.yss)); ctx.lineTo(L + pw, Y(st.yss)); ctx.stroke(); ctx.setLineDash([]);
   }
   // input
-  ctx.strokeStyle = c.muted; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(L, Y(1)); ctx.lineTo(L + pw, Y(1)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle = c.muted; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(L, Y(S.A)); ctx.lineTo(L + pw, Y(S.A)); ctx.stroke(); ctx.setLineDash([]);
   const line = (t, y, color, lw, dash) => { ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.setLineDash(dash || []); ctx.beginPath();
     const step = Math.max(1, Math.floor(t.length / (pw * 2)));
     for (let i = 0; i < t.length; i += step) { const py = Math.max(-1e5, Math.min(1e5, Y(y[i]))); i ? ctx.lineTo(X(t[i]), py) : ctx.moveTo(X(t[i]), py); }
@@ -1155,7 +1171,7 @@ function legendItems(which) {
     if (S.mode === "open") out.push(["cl", tr("lg.cl", { K: fmtN(S.K, 3) })]);
     if (S.ref) out.push(["ref", tr("lg.ref")]);
   } else if (which === "st") {
-    out.push(["y", "y(t)"], ["u", tr("lg.input")]);
+    out.push(["y", "y(t)"], ["u", tr("lg.input", { A: minus(fmtN(S.A)) })]);
     if (st && st.stab === "stable") out.push(["band", tr("lg.band")]);
     if (st && st.m && isFinite(st.m.tp)) out.push(["peak", tr("lg.peak")]);
     if (st && st.m && isFinite(st.m.ts) && st.m.ts > 0) out.push(["ts", tr("lg.ts")]);
@@ -1197,7 +1213,7 @@ function updateDOM() {
     let rows = "";
     if (st.stab === "stable") {
       rows += `<dt>${tr("m.final")}</dt><dd>${minus(fmtN(st.yss))}</dd>`;
-      if (S.mode === "open") rows += `<dt>${tr("m.ess")}</dt><dd>${minus(fmtN(1 - st.yss))}</dd>`;
+      if (S.mode === "open") rows += `<dt>${tr("m.ess")}</dt><dd>${minus(fmtN(S.A - st.yss))}</dd>`;
       if (st.m) { rows += `<dt>${tr("m.os")}</dt><dd>${st.m.Mp.toFixed(2)} %</dd><dt>${tr("m.tp")}</dt><dd>${fmtT(st.m.tp)}</dd>`
         + `<dt>${tr("m.tr")}</dt><dd>${fmtT(st.m.tr)}</dd><dt>${tr("m.ts")}</dt><dd>${fmtT(st.m.ts)}</dd>`;
         if (st.m.us > 0.1) rows += `<dt>${tr("m.us")}</dt><dd>${st.m.us.toFixed(2)} %</dd>`; }
@@ -1545,6 +1561,16 @@ for (const id of ["num", "den"]) $(id).addEventListener("keydown", e => { if (e.
 $("mode").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.v); });
 $("tool").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTool(b.dataset.v); });
 $("kslider").addEventListener("input", e => setK(Math.pow(10, Number(e.target.value)), "slider"));
+function readStepA(final) {
+  const el = $("stepA"), v = Number(el.value);
+  if (el.value.trim() !== "" && isFinite(v) && v !== 0) {
+    el.classList.remove("invalid");
+    if (v !== S.A) { S.A = v; schedule(); }
+    if (final) say("s.stepAset", { A: minus(fmtN(v)) }, "good");
+  } else if (final) { el.classList.add("invalid"); say("s.stepA", null, "bad"); }
+}
+$("stepA").addEventListener("input", () => readStepA(false));
+$("stepA").addEventListener("change", () => readStepA(true));
 $("knum").addEventListener("change", e => { const v = Number(e.target.value); if (v > 0) setK(v, "num"); else { e.target.value = fmtN(S.K, 4); say("s.kPositive", null, "bad"); } });
 $("cAsym").addEventListener("change", e => { S.showAsym = e.target.checked; schedule(); });
 $("bodeOf").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { S.bodeOf = b.dataset.v; schedule(); } });
