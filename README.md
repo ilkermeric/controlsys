@@ -1,8 +1,8 @@
 # Pol- og nullpunktutforsker · Pole–Zero Explorer
 
-**Åpne / Open:** https://&lt;username&gt;.github.io/ele204/  ·  English version of the page: https://&lt;username&gt;.github.io/ele204/#en
+**Åpne / Open:** https://ilkermeric.github.io/controlsys/  ·  English version of the page: https://ilkermeric.github.io/controlsys/#en
 
-[Norsk](#norsk) · [English](#english)
+[Norsk](#norsk) · [English](#english)  ·  Uten nett / Offline: [Norsk](#bruke-verktøyet-uten-nett) · [English](#using-the-tool-offline)
 
 ---
 
@@ -10,9 +10,40 @@
 
 Et interaktivt verktøy for emnet **ELE204** ved Høgskulen på Vestlandet (HVL). Studentene ser hvordan polene og nullpunktene til en overføringsfunksjon bestemmer sprangresponsen og Bodediagrammet. Når du drar en pol eller et nullpunkt, oppdateres plottene med en gang.
 
-Verktøyet kjører i nettleseren, så du trenger verken å installere noe eller lage en konto. Det fungerer på PC, nettbrett og mobil, og virker også uten nett når siden først er lastet inn.
+Verktøyet kjører i nettleseren, så du trenger verken å installere noe eller lage en konto. Det fungerer på PC, nettbrett og mobil, og virker også uten nett når siden først er lastet inn. For å bruke det helt uten nett, for eksempel på eksamen, se [Bruke verktøyet uten nett](#bruke-verktøyet-uten-nett).
 
 Siden er på norsk (bokmål). Med bryteren **Norsk | English** øverst kan du bytte til engelsk, og nettleseren husker valget.
+
+### Bruke verktøyet uten nett
+
+Verktøyet er én fil, `index.html`, og trenger ikke nett når du har lastet den ned. Last den ned til din egen PC **før** du skal bruke den uten nett, for eksempel på eksamen.
+
+**Last ned filen (enklest):**
+
+1. Åpne repositoriet i nettleseren: https://github.com/ilkermeric/controlsys
+2. Klikk på `index.html` i fillisten.
+3. Klikk på nedlastingsknappen (**Download raw file**, pil ned) øverst til høyre over koden.
+4. Flytt filen fra mappen Nedlastinger til en mappe du finner igjen, for eksempel `Dokumenter/ELE204`.
+5. Dobbeltklikk på filen. Den åpnes i nettleseren din, og alt virker som på nettsiden.
+
+Du kan også hente hele repositoriet: klikk på den grønne **Code**-knappen og velg **Download ZIP**. Pakk ut ZIP-filen og åpne `index.html`. Da får du også med denne veiledningen (`README.md`).
+
+**Med git:** Hvis du bruker git, kan du klone repositoriet én gang:
+
+```
+git clone https://github.com/ilkermeric/controlsys.git
+```
+
+Åpne `index.html` i den nye mappen `controlsys`. Før eksamen henter du den nyeste versjonen ved å kjøre `git pull` i den mappen.
+
+**Test det før eksamen:** Slå på flymodus (eller slå av wifi), åpne filen og sjekk at plottene vises og at du kan dra en pol. Virker det da, virker det også uten nett på eksamen.
+
+**Godt å vite:**
+
+- Bruk en bærbar PC (Windows, macOS eller Linux) med en vanlig nettleser som Chrome, Edge, Firefox eller Safari. På nettbrett og mobil går det ofte ikke å åpne en nedlastet HTML-fil slik at den virker.
+- Filen oppdateres ikke av seg selv. Last den ned på nytt rett før eksamen, så har du den nyeste versjonen.
+- Knappen **Brukerveiledning** vises ikke i den nedlastede filen. Les denne veiledningen på forhånd, eller ta vare på `README.md` fra ZIP-filen. Den kan leses i en vanlig teksteditor.
+- Alt annet virker uten nett, også lagring av figurer.
 
 ### Hva verktøyet viser
 
@@ -119,7 +150,7 @@ Siden er én enkelt HTML-fil (`index.html`) med HTML, CSS og ren JavaScript, ute
 - Sprangresponsen beregnes eksakt i samplingstidspunktene med en nullteordens holdeelement-diskretisering (ZOH) av en tilstandsrommodell. Matriseeksponentialen beregnes ved skalering og kvadrering med en Padé-tilnærming.
 - Bodediagrammet beregnes fra polene og nullpunktene, og fasen holdes kontinuerlig (uten sprang på 360°) over hele frekvensområdet.
 
-Du kan også laste ned `index.html` og åpne den i en vanlig nettleser uten å gå via nettsiden.
+Du kan også laste ned `index.html` og åpne den i en vanlig nettleser uten å gå via nettsiden (se [Bruke verktøyet uten nett](#bruke-verktøyet-uten-nett)).
 
 ### Personvern
 
@@ -143,9 +174,40 @@ Last opp en ny `index.html` til dette repositoriet: **Add file → Upload files 
 
 An interactive tool for the course **ELE204** at Western Norway University of Applied Sciences (HVL). Students can see how the poles and zeros of a transfer function shape its step response and Bode diagram. You can drag a pole or zero and the plots update immediately.
 
-It runs entirely in the web browser, so there is nothing to install and no account to create. It works on laptops, tablets and phones, and keeps working offline once the page has loaded.
+It runs entirely in the web browser, so there is nothing to install and no account to create. It works on laptops, tablets and phones, and keeps working offline once the page has loaded. To use it with no internet at all, for example in the exam, see [Using the tool offline](#using-the-tool-offline).
 
 The page opens in Norwegian (Bokmål). Use the **Norsk | English** switch at the top to change to English; the browser remembers the choice. A link ending in `#en` opens the page directly in English.
+
+### Using the tool offline
+
+The tool is a single file, `index.html`, and needs no internet once you have downloaded it. Download it to your own computer **before** you need it offline, for example in the exam.
+
+**Download the file (easiest):**
+
+1. Open the repository in your browser: https://github.com/ilkermeric/controlsys
+2. Click `index.html` in the file list.
+3. Click the download button (**Download raw file**, a down arrow) at the top right, above the code.
+4. Move the file from your Downloads folder to a folder you'll find again, for example `Documents/ELE204`.
+5. Double-click the file. It opens in your browser and works just like the website.
+
+You can also get the whole repository: click the green **Code** button and choose **Download ZIP**. Unzip it and open `index.html`. This also gives you this guide (`README.md`).
+
+**With git:** If you use git, clone the repository once:
+
+```
+git clone https://github.com/ilkermeric/controlsys.git
+```
+
+Open `index.html` in the new `controlsys` folder. Before the exam, get the latest version by running `git pull` in that folder.
+
+**Test it before the exam:** Turn on flight mode (or turn off Wi-Fi), open the file and check that the plots appear and that you can drag a pole. If it works then, it will also work offline in the exam.
+
+**Good to know:**
+
+- Use a laptop (Windows, macOS or Linux) with an ordinary browser such as Chrome, Edge, Firefox or Safari. On tablets and phones, a downloaded HTML file often can't be opened in a way that works.
+- The file doesn't update itself. Download it again shortly before the exam so you have the latest version.
+- The **User guide** button doesn't appear in the downloaded file. Read this guide beforehand, or keep `README.md` from the ZIP file; it can be read in any text editor.
+- Everything else works offline, including saving figures.
 
 ### What it shows
 
@@ -252,7 +314,7 @@ The page is a single HTML file (`index.html`) of HTML, CSS and plain JavaScript,
 - The step response is computed exactly at the sample times, using a zero-order-hold discretisation of a state-space model. The matrix exponential is computed by scaling and squaring with a Padé approximant.
 - The Bode diagram is evaluated from the poles and zeros. The phase is kept continuous (unwrapped) across the frequency range.
 
-To run it without the website, download `index.html` and open it in any modern browser.
+To run it without the website, download `index.html` and open it in any modern browser (see [Using the tool offline](#using-the-tool-offline)).
 
 ### Privacy
 
